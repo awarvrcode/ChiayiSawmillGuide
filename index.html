@@ -1022,26 +1022,11 @@
         </div>
       </section>
 
-      <section class="info-grid" id="infoNotes" aria-label="Prototype notes">
-        <article class="info-card">
-          <h3 id="noteTitle1">單一 HTML</h3>
-          <p id="noteText1">所有 CSS 與 JavaScript 皆已寫入同一個 HTML 檔案，可直接開啟測試。</p>
-        </article>
-        <article class="info-card">
-          <h3 id="noteTitle2">語音導覽</h3>
-          <p id="noteText2">目前使用瀏覽器 Web Speech API 進行語音合成。若需更穩定的展場版本，建議改接正式錄音 MP3。</p>
-        </article>
-        <article class="info-card">
-          <h3 id="noteTitle3">內容替換</h3>
-          <p id="noteText3">導覽文字為原型文案，可再替換為經史料校正後的正式版本。</p>
-        </article>
-      </section>
     </main>
 
     <footer>
       <div class="footer-inner">
         <span>ChaYi Sawmill｜嘉義製材所</span>
-        <span id="footerNote">Prototype audio guide. Replace text, images, and audio with verified public exhibition materials.</span>
       </div>
     </footer>
   </div>
@@ -1082,13 +1067,6 @@
         paused: '已暫停',
         finished: '播放完成',
         unsupported: '此瀏覽器不支援語音合成，請改用 Chrome、Edge 或 Safari 測試。',
-        noteTitle1: '單一 HTML',
-        noteText1: '所有 CSS 與 JavaScript 皆已寫入同一個 HTML 檔案，可直接開啟測試。',
-        noteTitle2: '語音導覽',
-        noteText2: '目前使用瀏覽器 Web Speech API 進行語音合成。若需更穩定的展場版本，建議改接正式錄音 MP3。',
-        noteTitle3: '內容替換',
-        noteText3: '導覽文字為原型文案，可再替換為經史料校正後的正式版本。',
-        footerNote: '原型語音導覽。正式上線前，建議替換為經確認的展覽文案、照片與錄音檔。'
       },
       en: {
         gateTitle: 'Choose Your Guide Language',
@@ -1117,13 +1095,6 @@
         paused: 'Paused',
         finished: 'Playback finished',
         unsupported: 'Speech synthesis is not supported in this browser. Please test with Chrome, Edge, or Safari.',
-        noteTitle1: 'Single HTML',
-        noteText1: 'All CSS and JavaScript are embedded in one HTML file, so the prototype can be opened directly in a browser.',
-        noteTitle2: 'Audio Guide',
-        noteText2: 'This version uses the browser Web Speech API for speech synthesis. For a stable exhibition version, replace it with recorded MP3 audio.',
-        noteTitle3: 'Content Replacement',
-        noteText3: 'The guide texts are prototype copy and should be replaced with historically verified public exhibition materials.',
-        footerNote: 'Prototype audio guide. Replace text, images, and audio with verified public exhibition materials before launch.'
       },
       ja: {
         gateTitle: 'ガイド言語を選択',
@@ -1152,13 +1123,6 @@
         paused: '一時停止中',
         finished: '再生が終了しました',
         unsupported: 'このブラウザは音声合成に対応していません。Chrome、Edge、Safari でお試しください。',
-        noteTitle1: '単一 HTML',
-        noteText1: 'CSS と JavaScript はすべて 1 つの HTML ファイル内に記述されており、ブラウザで直接確認できます。',
-        noteTitle2: '音声ガイド',
-        noteText2: '現在はブラウザの Web Speech API による合成音声を使用しています。展示用の安定版では、録音済み MP3 への変更を推奨します。',
-        noteTitle3: '内容の差し替え',
-        noteText3: 'ガイド文はプロトタイプ用の原稿です。正式公開前に、史料確認済みの内容へ差し替えてください。',
-        footerNote: '音声ガイドのプロトタイプです。公開前に、確認済みの展示文、写真、録音音声へ差し替えてください。'
       },
       ko: {
         gateTitle: '안내 언어 선택',
@@ -1187,13 +1151,6 @@
         paused: '일시정지됨',
         finished: '재생 완료',
         unsupported: '이 브라우저는 음성 합성을 지원하지 않습니다. Chrome, Edge 또는 Safari에서 테스트하세요.',
-        noteTitle1: '단일 HTML',
-        noteText1: 'CSS와 JavaScript가 모두 하나의 HTML 파일에 포함되어 있어 브라우저에서 바로 열어볼 수 있습니다.',
-        noteTitle2: '오디오 가이드',
-        noteText2: '현재는 브라우저 Web Speech API를 사용한 합성 음성입니다. 전시용 안정 버전에는 녹음된 MP3 사용을 권장합니다.',
-        noteTitle3: '콘텐츠 교체',
-        noteText3: '안내문은 프로토타입용 문안입니다. 정식 공개 전 검증된 역사 자료 기반 문안으로 교체하세요.',
-        footerNote: '오디오 가이드 프로토타입입니다. 공개 전 검증된 전시 문안, 사진, 녹음 음성으로 교체하세요.'
       }
     };
 
@@ -1313,13 +1270,6 @@
       $('playDetailBtn').textContent = t.play;
       $('pauseResumeBtn').textContent = isPaused ? t.resume : t.pause;
       $('stopDetailBtn').textContent = t.stop;
-      $('noteTitle1').textContent = t.noteTitle1;
-      $('noteText1').textContent = t.noteText1;
-      $('noteTitle2').textContent = t.noteTitle2;
-      $('noteText2').textContent = t.noteText2;
-      $('noteTitle3').textContent = t.noteTitle3;
-      $('noteText3').textContent = {zh:'中文版依提供的 Word 文件更新；其他語言為翻譯摘要草稿。',en:'Chinese content follows the supplied Word document; other languages contain draft summaries.',ja:'中国語は提供資料に基づき、他言語は翻訳要約の暫定版です。',ko:'중국어는 제공 문서를 기반으로 하며 다른 언어는 번역 요약 초안입니다.'}[currentLang];
-      $('footerNote').textContent = 'ChaYi Sawmill · WebContent_Chinese.docx';
       $('backToListBtn').textContent = d.backToList;
       $('detailBodyEyebrow').textContent = d.fullGuide;
       $('detailBodyTitle').textContent = d.fullGuideTitle;
@@ -1433,7 +1383,6 @@
       renderDetail(id, false);
       $('listView').classList.add('hidden');
       $('detailView').classList.remove('hidden');
-      $('infoNotes').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1441,7 +1390,6 @@
       stopAudio();
       $('detailView').classList.add('hidden');
       $('listView').classList.remove('hidden');
-      $('infoNotes').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1532,7 +1480,6 @@
       $('app').classList.remove('hidden');
       $('detailView').classList.add('hidden');
       $('listView').classList.remove('hidden');
-      $('infoNotes').classList.remove('hidden');
       localize();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
