@@ -549,6 +549,18 @@
       font-size: 22px;
     }
 
+    button.map-dot {
+      width: 100%;
+      cursor: pointer;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+    button.map-dot:hover, button.map-dot:focus-visible {
+      background: var(--wood-dark);
+      color: #fffaf1;
+      border-color: var(--wood-dark);
+    }
+    button.map-dot:focus-visible { outline: 3px solid var(--wood-dark); outline-offset: 3px; }
+
     .section-head {
       display: flex;
       align-items: flex-end;
@@ -924,7 +936,7 @@
               <p id="routeLead">選擇任一導覽點，即可查看文字內容並播放語音。</p>
             </div>
           </div>
-          <div class="route-mini-map" id="miniMap" aria-hidden="true"></div>
+          <div class="route-mini-map" id="miniMap"></div>
         </aside>
       </section>
 
@@ -1333,7 +1345,18 @@
     }
 
     function renderMiniMap() {
-      $('miniMap').innerHTML = points.map(p => `<div class="map-dot">${pointLabel(p.id)}</div>`).join('');
+      const map = $('miniMap');
+      map.innerHTML = '';
+      points.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'map-dot';
+        btn.textContent = pointLabel(p.id);
+        btn.title = p[currentLang].title;
+        btn.setAttribute('aria-label', `${pointLabel(p.id)} — ${p[currentLang].title}`);
+        btn.addEventListener('click', () => showDetail(p.id));
+        map.appendChild(btn);
+      });
     }
 
     function visualSvg(num) {
