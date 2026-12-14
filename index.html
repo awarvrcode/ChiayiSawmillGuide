@@ -1084,7 +1084,7 @@
         routeLead: 'Choose any stop to read the guide text and play the audio narration.',
         pointsEyebrow: 'Guide Points',
         pointsTitle: 'Choose from 12 Guide Points',
-        pointsLead: 'Each stop includes a short summary, a full narration script, and audio playback. In the final version, synthetic speech can be replaced with recorded MP3 files.',
+        pointsLead: 'Each stop includes a short summary, a full narration script, and audio playback.',
         play: 'Play Audio',
         details: 'View Guide',
         pause: 'Pause',
@@ -1242,6 +1242,7 @@
     let currentLang = 'zh';
     let selectedPointId = 1;
     let currentUtterance = null;
+    let recordedAudio = null;
     let isPaused = false;
 
     const $ = (id) => document.getElementById(id);
@@ -1409,7 +1410,15 @@
     }
 
     function stopAudio() {
+      if (recordedAudio) {
+        const old = recordedAudio;
+        recordedAudio = null;
+        old.pause();
+        old.removeAttribute('src');
+        old.load();
+      }
       if ('speechSynthesis' in window) {
+        currentUtterance = null;
         speechSynthesis.cancel();
       }
       currentUtterance = null;
@@ -1419,6 +1428,31 @@
     }
 
     function playPoint(id) {
+      if (currentLang === 'zh') {
+        stopAudio();
+        const path = `audio/zh/${pointLabel(id)}.mp3`;
+        const player = new Audio(path);
+        recordedAudio = player;
+        const fail = () => {
+          if (recordedAudio !== player) return;
+          stopAudio();
+          setStatus('無法播放語音，請確認音檔：' + path, false);
+        };
+        player.onerror = fail;
+        player.onended = () => {
+          if (recordedAudio !== player) return;
+          stopAudio();
+          setStatus(ui[currentLang].finished, false);
+        };
+        player.onplaying = () => {
+          if (recordedAudio !== player) return;
+          $('pauseResumeBtn').textContent = ui[currentLang].pause;
+          setStatus(ui[currentLang].nowPlaying + points.find(p => p.id === id).zh.title, true);
+        };
+        setStatus('載入語音中…', false);
+        player.play().catch(fail);
+        return;
+      }
       if (!('speechSynthesis' in window)) {
         setStatus(ui[currentLang].unsupported, false);
         return;
@@ -1436,28 +1470,45 @@
       if (voice) utterance.voice = voice;
 
       utterance.onstart = () => {
+        if (currentUtterance !== utterance) return;
         currentUtterance = utterance;
         isPaused = false;
         $('pauseResumeBtn').textContent = ui[currentLang].pause;
         setStatus(ui[currentLang].nowPlaying + item.title, true);
       };
       utterance.onend = () => {
+        if (currentUtterance !== utterance) return;
         currentUtterance = null;
         isPaused = false;
         $('pauseResumeBtn').textContent = ui[currentLang].pause;
         setStatus(ui[currentLang].finished, false);
       };
       utterance.onerror = () => {
+        if (currentUtterance !== utterance) return;
         currentUtterance = null;
         isPaused = false;
         $('pauseResumeBtn').textContent = ui[currentLang].pause;
         setStatus(ui[currentLang].unsupported, false);
       };
 
+      currentUtterance = utterance;
       speechSynthesis.speak(utterance);
     }
 
     function togglePauseResume() {
+      if (recordedAudio) {
+        const player = recordedAudio;
+        if (player.paused) {
+          player.play().catch(() => {
+            if (recordedAudio === player) setStatus('無法繼續播放語音', false);
+          });
+        } else {
+          player.pause();
+          $('pauseResumeBtn').textContent = ui[currentLang].resume;
+          setStatus(ui[currentLang].paused, false);
+        }
+        return;
+      }
       if (!('speechSynthesis' in window) || !currentUtterance) return;
       if (speechSynthesis.speaking && !speechSynthesis.paused) {
         speechSynthesis.pause();
